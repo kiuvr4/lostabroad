@@ -1,0 +1,2215 @@
+{
+ "mochi": {
+  "head": {
+   "neutral": {
+    "file": "mochi/head-neutral.png",
+    "w": 80,
+    "h": 76,
+    "src": [
+     18,
+     384,
+     110,
+     472
+    ]
+   },
+   "happy": {
+    "file": "mochi/head-happy.png",
+    "w": 79,
+    "h": 75,
+    "src": [
+     108,
+     385,
+     199,
+     472
+    ]
+   },
+   "very-happy": {
+    "file": "mochi/head-very-happy.png",
+    "w": 88,
+    "h": 92,
+    "src": [
+     193,
+     368,
+     293,
+     472
+    ]
+   },
+   "laughing": {
+    "file": "mochi/head-laughing.png",
+    "w": 75,
+    "h": 74,
+    "src": [
+     276,
+     386,
+     362,
+     472
+    ]
+   },
+   "surprised": {
+    "file": "mochi/head-surprised.png",
+    "w": 79,
+    "h": 98,
+    "src": [
+     358,
+     363,
+     448,
+     472
+    ]
+   },
+   "curious": {
+    "file": "mochi/head-curious.png",
+    "w": 73,
+    "h": 96,
+    "src": [
+     440,
+     364,
+     525,
+     472
+    ]
+   },
+   "confused": {
+    "file": "mochi/head-confused.png",
+    "w": 73,
+    "h": 97,
+    "src": [
+     523,
+     363,
+     607,
+     472
+    ]
+   },
+   "thinking": {
+    "file": "mochi/head-thinking.png",
+    "w": 74,
+    "h": 73,
+    "src": [
+     603,
+     388,
+     689,
+     472
+    ]
+   },
+   "understand": {
+    "file": "mochi/head-understand.png",
+    "w": 75,
+    "h": 102,
+    "src": [
+     686,
+     362,
+     773,
+     472
+    ]
+   },
+   "excited": {
+    "file": "mochi/head-excited.png",
+    "w": 77,
+    "h": 98,
+    "src": [
+     771,
+     362,
+     860,
+     472
+    ]
+   },
+   "proud": {
+    "file": "mochi/head-proud.png",
+    "w": 89,
+    "h": 92,
+    "src": [
+     20,
+     505,
+     121,
+     609
+    ]
+   },
+   "touched": {
+    "file": "mochi/head-touched.png",
+    "w": 77,
+    "h": 75,
+    "src": [
+     105,
+     523,
+     194,
+     610
+    ]
+   },
+   "sad": {
+    "file": "mochi/head-sad.png",
+    "w": 75,
+    "h": 74,
+    "src": [
+     189,
+     523,
+     276,
+     609
+    ]
+   },
+   "disappointed": {
+    "file": "mochi/head-disappointed.png",
+    "w": 75,
+    "h": 74,
+    "src": [
+     272,
+     523,
+     359,
+     609
+    ]
+   },
+   "angry": {
+    "file": "mochi/head-angry.png",
+    "w": 82,
+    "h": 92,
+    "src": [
+     354,
+     505,
+     448,
+     609
+    ]
+   },
+   "worried": {
+    "file": "mochi/head-worried.png",
+    "w": 82,
+    "h": 84,
+    "src": [
+     437,
+     514,
+     531,
+     609
+    ]
+   },
+   "nervous": {
+    "file": "mochi/head-nervous.png",
+    "w": 74,
+    "h": 90,
+    "src": [
+     521,
+     507,
+     607,
+     609
+    ]
+   },
+   "shy": {
+    "file": "mochi/head-shy.png",
+    "w": 73,
+    "h": 73,
+    "src": [
+     604,
+     523,
+     689,
+     608
+    ]
+   },
+   "tired": {
+    "file": "mochi/head-tired.png",
+    "w": 74,
+    "h": 75,
+    "src": [
+     686,
+     523,
+     772,
+     610
+    ]
+   },
+   "sleepy": {
+    "file": "mochi/head-sleepy.png",
+    "w": 75,
+    "h": 90,
+    "src": [
+     769,
+     507,
+     856,
+     609
+    ]
+   }
+  },
+  "body": {
+   "neutral": {
+    "file": "mochi/body-neutral.png",
+    "w": 65,
+    "h": 98,
+    "src": [
+     892,
+     360,
+     969,
+     464
+    ]
+   },
+   "happy": {
+    "file": "mochi/body-happy.png",
+    "w": 94,
+    "h": 105,
+    "src": [
+     985,
+     359,
+     1091,
+     473
+    ]
+   },
+   "laughing": {
+    "file": "mochi/body-laughing.png",
+    "w": 68,
+    "h": 100,
+    "src": [
+     1104,
+     366,
+     1184,
+     477
+    ]
+   },
+   "surprised": {
+    "file": "mochi/body-surprised.png",
+    "w": 76,
+    "h": 114,
+    "src": [
+     1206,
+     351,
+     1293,
+     477
+    ]
+   },
+   "thinking": {
+    "file": "mochi/body-thinking.png",
+    "w": 68,
+    "h": 105,
+    "src": [
+     1316,
+     362,
+     1395,
+     478
+    ]
+   },
+   "excited": {
+    "file": "mochi/body-excited.png",
+    "w": 88,
+    "h": 115,
+    "src": [
+     1420,
+     351,
+     1520,
+     478
+    ]
+   },
+   "sad": {
+    "file": "mochi/body-sad.png",
+    "w": 69,
+    "h": 93,
+    "src": [
+     889,
+     518,
+     970,
+     617
+    ]
+   },
+   "disappointed": {
+    "file": "mochi/body-disappointed.png",
+    "w": 69,
+    "h": 91,
+    "src": [
+     990,
+     519,
+     1071,
+     616
+    ]
+   },
+   "angry": {
+    "file": "mochi/body-angry.png",
+    "w": 86,
+    "h": 103,
+    "src": [
+     1097,
+     507,
+     1195,
+     616
+    ]
+   },
+   "confused": {
+    "file": "mochi/body-confused.png",
+    "w": 77,
+    "h": 95,
+    "src": [
+     1204,
+     515,
+     1292,
+     616
+    ]
+   },
+   "shy": {
+    "file": "mochi/body-shy.png",
+    "w": 80,
+    "h": 106,
+    "src": [
+     1315,
+     513,
+     1407,
+     630
+    ]
+   },
+   "sleepy": {
+    "file": "mochi/body-sleepy.png",
+    "w": 91,
+    "h": 108,
+    "src": [
+     1422,
+     510,
+     1525,
+     630
+    ]
+   }
+  },
+  "pose": {
+   "greeting": {
+    "file": "mochi/pose-greeting.png",
+    "w": 89,
+    "h": 108,
+    "src": [
+     23,
+     704,
+     123,
+     821
+    ]
+   },
+   "explaining": {
+    "file": "mochi/pose-explaining.png",
+    "w": 127,
+    "h": 100,
+    "src": [
+     134,
+     710,
+     267,
+     822
+    ]
+   },
+   "giving-directions": {
+    "file": "mochi/pose-giving-directions.png",
+    "w": 108,
+    "h": 98,
+    "src": [
+     290,
+     710,
+     410,
+     819
+    ]
+   },
+   "reading": {
+    "file": "mochi/pose-reading.png",
+    "w": 82,
+    "h": 99,
+    "src": [
+     422,
+     711,
+     516,
+     821
+    ]
+   },
+   "laptop": {
+    "file": "mochi/pose-laptop.png",
+    "w": 94,
+    "h": 98,
+    "src": [
+     542,
+     704,
+     648,
+     814
+    ]
+   },
+   "writing": {
+    "file": "mochi/pose-writing.png",
+    "w": 82,
+    "h": 97,
+    "src": [
+     663,
+     710,
+     757,
+     819
+    ]
+   },
+   "phone": {
+    "file": "mochi/pose-phone.png",
+    "w": 74,
+    "h": 103,
+    "src": [
+     783,
+     705,
+     869,
+     818
+    ]
+   },
+   "taking-photo": {
+    "file": "mochi/pose-taking-photo.png",
+    "w": 94,
+    "h": 106,
+    "src": [
+     903,
+     704,
+     1009,
+     822
+    ]
+   },
+   "travelling": {
+    "file": "mochi/pose-travelling.png",
+    "w": 102,
+    "h": 114,
+    "src": [
+     1007,
+     701,
+     1120,
+     821
+    ]
+   },
+   "map": {
+    "file": "mochi/pose-map.png",
+    "w": 94,
+    "h": 109,
+    "src": [
+     1148,
+     701,
+     1254,
+     821
+    ]
+   },
+   "celebrating": {
+    "file": "mochi/pose-celebrating.png",
+    "w": 97,
+    "h": 112,
+    "src": [
+     1276,
+     699,
+     1385,
+     820
+    ]
+   },
+   "encouraging": {
+    "file": "mochi/pose-encouraging.png",
+    "w": 93,
+    "h": 111,
+    "src": [
+     1402,
+     699,
+     1507,
+     821
+    ]
+   }
+  },
+  "turn": {
+   "front": {
+    "file": "mochi/turn-front.png",
+    "w": 83,
+    "h": 170,
+    "src": [
+     382,
+     63,
+     477,
+     244
+    ]
+   },
+   "three-quarter": {
+    "file": "mochi/turn-three-quarter.png",
+    "w": 86,
+    "h": 170,
+    "src": [
+     482,
+     63,
+     580,
+     244
+    ]
+   },
+   "side": {
+    "file": "mochi/turn-side.png",
+    "w": 87,
+    "h": 170,
+    "src": [
+     579,
+     65,
+     676,
+     245
+    ]
+   },
+   "three-quarter-back": {
+    "file": "mochi/turn-three-quarter-back.png",
+    "w": 90,
+    "h": 172,
+    "src": [
+     675,
+     63,
+     775,
+     246
+    ]
+   },
+   "back": {
+    "file": "mochi/turn-back.png",
+    "w": 87,
+    "h": 172,
+    "src": [
+     775,
+     63,
+     873,
+     246
+    ]
+   }
+  },
+  "hero": {
+   "file": "mochi/hero.png",
+   "w": 188,
+   "h": 281,
+   "src": [
+    189,
+    47,
+    388,
+    337
+   ]
+  },
+  "missing": []
+ },
+ "mia": {
+  "head": {
+   "neutral": {
+    "file": "mia/head-neutral.png",
+    "w": 85,
+    "h": 90,
+    "src": [
+     17,
+     392,
+     113,
+     493
+    ]
+   },
+   "happy": {
+    "file": "mia/head-happy.png",
+    "w": 85,
+    "h": 90,
+    "src": [
+     108,
+     392,
+     205,
+     493
+    ]
+   },
+   "very-happy": {
+    "file": "mia/head-very-happy.png",
+    "w": 91,
+    "h": 103,
+    "src": [
+     198,
+     379,
+     301,
+     493
+    ]
+   },
+   "laughing": {
+    "file": "mia/head-laughing.png",
+    "w": 82,
+    "h": 89,
+    "src": [
+     286,
+     392,
+     380,
+     492
+    ]
+   },
+   "surprised": {
+    "file": "mia/head-surprised.png",
+    "w": 80,
+    "h": 110,
+    "src": [
+     373,
+     371,
+     465,
+     492
+    ]
+   },
+   "curious": {
+    "file": "mia/head-curious.png",
+    "w": 76,
+    "h": 110,
+    "src": [
+     458,
+     371,
+     546,
+     493
+    ]
+   },
+   "confused": {
+    "file": "mia/head-confused.png",
+    "w": 75,
+    "h": 112,
+    "src": [
+     539,
+     369,
+     626,
+     493
+    ]
+   },
+   "thinking": {
+    "file": "mia/head-thinking.png",
+    "w": 80,
+    "h": 90,
+    "src": [
+     620,
+     392,
+     712,
+     493
+    ]
+   },
+   "understand": {
+    "file": "mia/head-understand.png",
+    "w": 78,
+    "h": 117,
+    "src": [
+     706,
+     365,
+     796,
+     493
+    ]
+   },
+   "excited": {
+    "file": "mia/head-excited.png",
+    "w": 90,
+    "h": 110,
+    "src": [
+     791,
+     372,
+     892,
+     494
+    ]
+   },
+   "proud": {
+    "file": "mia/head-proud.png",
+    "w": 103,
+    "h": 106,
+    "src": [
+     12,
+     527,
+     127,
+     645
+    ]
+   },
+   "touched": {
+    "file": "mia/head-touched.png",
+    "w": 86,
+    "h": 92,
+    "src": [
+     105,
+     542,
+     203,
+     645
+    ]
+   },
+   "sad": {
+    "file": "mia/head-sad.png",
+    "w": 84,
+    "h": 90,
+    "src": [
+     193,
+     543,
+     289,
+     645
+    ]
+   },
+   "disappointed": {
+    "file": "mia/head-disappointed.png",
+    "w": 85,
+    "h": 90,
+    "src": [
+     280,
+     544,
+     376,
+     646
+    ]
+   },
+   "angry": {
+    "file": "mia/head-angry.png",
+    "w": 88,
+    "h": 105,
+    "src": [
+     369,
+     529,
+     468,
+     646
+    ]
+   },
+   "worried": {
+    "file": "mia/head-worried.png",
+    "w": 85,
+    "h": 100,
+    "src": [
+     452,
+     535,
+     548,
+     646
+    ]
+   },
+   "nervous": {
+    "file": "mia/head-nervous.png",
+    "w": 83,
+    "h": 94,
+    "src": [
+     537,
+     540,
+     631,
+     646
+    ]
+   },
+   "shy": {
+    "file": "mia/head-shy.png",
+    "w": 82,
+    "h": 89,
+    "src": [
+     622,
+     545,
+     716,
+     646
+    ]
+   },
+   "tired": {
+    "file": "mia/head-tired.png",
+    "w": 81,
+    "h": 90,
+    "src": [
+     709,
+     546,
+     801,
+     648
+    ]
+   },
+   "sleepy": {
+    "file": "mia/head-sleepy.png",
+    "w": 86,
+    "h": 105,
+    "src": [
+     794,
+     531,
+     892,
+     647
+    ]
+   }
+  },
+  "body": {
+   "neutral": {
+    "file": "mia/body-neutral.png",
+    "w": 70,
+    "h": 122,
+    "src": [
+     921,
+     355,
+     1003,
+     489
+    ]
+   },
+   "happy": {
+    "file": "mia/body-happy.png",
+    "w": 94,
+    "h": 122,
+    "src": [
+     1015,
+     354,
+     1121,
+     483
+    ]
+   },
+   "laughing": {
+    "file": "mia/body-laughing.png",
+    "w": 85,
+    "h": 110,
+    "src": [
+     1120,
+     360,
+     1217,
+     476
+    ]
+   },
+   "surprised": {
+    "file": "mia/body-surprised.png",
+    "w": 81,
+    "h": 126,
+    "src": [
+     1224,
+     351,
+     1315,
+     489
+    ]
+   },
+   "thinking": {
+    "file": "mia/body-thinking.png",
+    "w": 79,
+    "h": 122,
+    "src": [
+     1327,
+     355,
+     1418,
+     489
+    ]
+   },
+   "excited": {
+    "file": "mia/body-excited.png",
+    "w": 96,
+    "h": 129,
+    "src": [
+     1422,
+     349,
+     1530,
+     489
+    ]
+   },
+   "sad": {
+    "file": "mia/body-sad.png",
+    "w": 78,
+    "h": 110,
+    "src": [
+     918,
+     528,
+     1007,
+     644
+    ]
+   },
+   "disappointed": {
+    "file": "mia/body-disappointed.png",
+    "w": 77,
+    "h": 118,
+    "src": [
+     1015,
+     527,
+     1104,
+     657
+    ]
+   },
+   "angry": {
+    "file": "mia/body-angry.png",
+    "w": 97,
+    "h": 122,
+    "src": [
+     1120,
+     523,
+     1229,
+     657
+    ]
+   },
+   "confused": {
+    "file": "mia/body-confused.png",
+    "w": 81,
+    "h": 114,
+    "src": [
+     1223,
+     531,
+     1316,
+     657
+    ]
+   },
+   "shy": {
+    "file": "mia/body-shy.png",
+    "w": 79,
+    "h": 111,
+    "src": [
+     1326,
+     527,
+     1417,
+     643
+    ]
+   },
+   "sleepy": {
+    "file": "mia/body-sleepy.png",
+    "w": 91,
+    "h": 118,
+    "src": [
+     1424,
+     527,
+     1526,
+     657
+    ]
+   }
+  },
+  "pose": {
+   "greeting": {
+    "file": "mia/pose-greeting.png",
+    "w": 109,
+    "h": 96,
+    "src": [
+     26,
+     723,
+     147,
+     829
+    ]
+   },
+   "explaining": {
+    "file": "mia/pose-explaining.png",
+    "w": 100,
+    "h": 92,
+    "src": [
+     159,
+     725,
+     271,
+     829
+    ]
+   },
+   "reading": {
+    "file": "mia/pose-reading.png",
+    "w": 110,
+    "h": 96,
+    "src": [
+     282,
+     724,
+     403,
+     831
+    ]
+   },
+   "laptop": {
+    "file": "mia/pose-laptop.png",
+    "w": 86,
+    "h": 93,
+    "src": [
+     410,
+     725,
+     508,
+     829
+    ]
+   },
+   "writing": {
+    "file": "mia/pose-writing.png",
+    "w": 89,
+    "h": 92,
+    "src": [
+     532,
+     725,
+     633,
+     828
+    ]
+   },
+   "listening": {
+    "file": "mia/pose-listening.png",
+    "w": 89,
+    "h": 95,
+    "src": [
+     654,
+     722,
+     755,
+     829
+    ]
+   },
+   "practising": {
+    "file": "mia/pose-practising.png",
+    "w": 89,
+    "h": 93,
+    "src": [
+     781,
+     724,
+     882,
+     829
+    ]
+   },
+   "searching": {
+    "file": "mia/pose-searching.png",
+    "w": 105,
+    "h": 92,
+    "src": [
+     903,
+     725,
+     1020,
+     828
+    ]
+   },
+   "carrying-books": {
+    "file": "mia/pose-carrying-books.png",
+    "w": 92,
+    "h": 94,
+    "src": [
+     1023,
+     722,
+     1126,
+     827
+    ]
+   },
+   "exploring": {
+    "file": "mia/pose-exploring.png",
+    "w": 120,
+    "h": 88,
+    "src": [
+     1135,
+     729,
+     1266,
+     829
+    ]
+   },
+   "giving-tips": {
+    "file": "mia/pose-giving-tips.png",
+    "w": 109,
+    "h": 94,
+    "src": [
+     1271,
+     723,
+     1392,
+     829
+    ]
+   },
+   "celebrating": {
+    "file": "mia/pose-celebrating.png",
+    "w": 106,
+    "h": 95,
+    "src": [
+     1394,
+     722,
+     1512,
+     829
+    ]
+   }
+  },
+  "turn": {
+   "front": {
+    "file": "mia/turn-front.png",
+    "w": 86,
+    "h": 154,
+    "src": [
+     380,
+     63,
+     478,
+     223
+    ]
+   },
+   "three-quarter": {
+    "file": "mia/turn-three-quarter.png",
+    "w": 85,
+    "h": 159,
+    "src": [
+     477,
+     63,
+     573,
+     228
+    ]
+   },
+   "side": {
+    "file": "mia/turn-side.png",
+    "w": 84,
+    "h": 174,
+    "src": [
+     571,
+     63,
+     666,
+     246
+    ]
+   },
+   "three-quarter-back": {
+    "file": "mia/turn-three-quarter-back.png",
+    "w": 82,
+    "h": 175,
+    "src": [
+     672,
+     61,
+     766,
+     246
+    ]
+   },
+   "back": {
+    "file": "mia/turn-back.png",
+    "w": 84,
+    "h": 154,
+    "src": [
+     758,
+     62,
+     854,
+     222
+    ]
+   }
+  },
+  "hero": {
+   "file": "mia/hero.png",
+   "w": 185,
+   "h": 295,
+   "src": [
+    182,
+    47,
+    372,
+    351
+   ]
+  },
+  "missing": []
+ },
+ "dan": {
+  "head": {
+   "neutral": {
+    "file": "dan/head-neutral.png",
+    "w": 84,
+    "h": 77,
+    "src": [
+     15,
+     387,
+     111,
+     475
+    ]
+   },
+   "happy": {
+    "file": "dan/head-happy.png",
+    "w": 83,
+    "h": 77,
+    "src": [
+     103,
+     387,
+     198,
+     474
+    ]
+   },
+   "very-happy": {
+    "file": "dan/head-very-happy.png",
+    "w": 83,
+    "h": 75,
+    "src": [
+     191,
+     386,
+     285,
+     473
+    ]
+   },
+   "laughing": {
+    "file": "dan/head-laughing.png",
+    "w": 82,
+    "h": 76,
+    "src": [
+     282,
+     387,
+     376,
+     474
+    ]
+   },
+   "surprised": {
+    "file": "dan/head-surprised.png",
+    "w": 80,
+    "h": 101,
+    "src": [
+     368,
+     362,
+     460,
+     474
+    ]
+   },
+   "curious": {
+    "file": "dan/head-curious.png",
+    "w": 83,
+    "h": 97,
+    "src": [
+     449,
+     366,
+     543,
+     475
+    ]
+   },
+   "confused": {
+    "file": "dan/head-confused.png",
+    "w": 78,
+    "h": 97,
+    "src": [
+     536,
+     365,
+     626,
+     474
+    ]
+   },
+   "thinking": {
+    "file": "dan/head-thinking.png",
+    "w": 80,
+    "h": 74,
+    "src": [
+     621,
+     388,
+     713,
+     474
+    ]
+   },
+   "understand": {
+    "file": "dan/head-understand.png",
+    "w": 79,
+    "h": 105,
+    "src": [
+     707,
+     362,
+     798,
+     473
+    ]
+   },
+   "excited": {
+    "file": "dan/head-excited.png",
+    "w": 86,
+    "h": 96,
+    "src": [
+     792,
+     365,
+     890,
+     473
+    ]
+   },
+   "proud": {
+    "file": "dan/head-proud.png",
+    "w": 99,
+    "h": 94,
+    "src": [
+     11,
+     500,
+     121,
+     606
+    ]
+   },
+   "touched": {
+    "file": "dan/head-touched.png",
+    "w": 84,
+    "h": 78,
+    "src": [
+     104,
+     516,
+     200,
+     605
+    ]
+   },
+   "sad": {
+    "file": "dan/head-sad.png",
+    "w": 83,
+    "h": 76,
+    "src": [
+     192,
+     517,
+     287,
+     605
+    ]
+   },
+   "disappointed": {
+    "file": "dan/head-disappointed.png",
+    "w": 84,
+    "h": 75,
+    "src": [
+     279,
+     520,
+     375,
+     604
+    ]
+   },
+   "angry": {
+    "file": "dan/head-angry.png",
+    "w": 87,
+    "h": 89,
+    "src": [
+     367,
+     504,
+     466,
+     604
+    ]
+   },
+   "worried": {
+    "file": "dan/head-worried.png",
+    "w": 85,
+    "h": 89,
+    "src": [
+     450,
+     507,
+     547,
+     607
+    ]
+   },
+   "nervous": {
+    "file": "dan/head-nervous.png",
+    "w": 82,
+    "h": 90,
+    "src": [
+     538,
+     506,
+     632,
+     607
+    ]
+   },
+   "tired": {
+    "file": "dan/head-tired.png",
+    "w": 82,
+    "h": 75,
+    "src": [
+     625,
+     521,
+     719,
+     608
+    ]
+   },
+   "relieved": {
+    "file": "dan/head-relieved.png",
+    "w": 85,
+    "h": 83,
+    "src": [
+     712,
+     520,
+     809,
+     615
+    ]
+   },
+   "sleepy": {
+    "file": "dan/head-sleepy.png",
+    "w": 83,
+    "h": 91,
+    "src": [
+     798,
+     508,
+     893,
+     609
+    ]
+   }
+  },
+  "body": {
+   "neutral": {
+    "file": "dan/body-neutral.png",
+    "w": 60,
+    "h": 111,
+    "src": [
+     926,
+     350,
+     997,
+     473
+    ]
+   },
+   "greeting": {
+    "file": "dan/body-greeting.png",
+    "w": 86,
+    "h": 112,
+    "src": [
+     1024,
+     350,
+     1121,
+     473
+    ]
+   },
+   "explaining": {
+    "file": "dan/body-explaining.png",
+    "w": 96,
+    "h": 111,
+    "src": [
+     1131,
+     350,
+     1238,
+     473
+    ]
+   },
+   "pointing": {
+    "file": "dan/body-pointing.png",
+    "w": 77,
+    "h": 108,
+    "src": [
+     1251,
+     352,
+     1339,
+     472
+    ]
+   },
+   "warning": {
+    "file": "dan/body-warning.png",
+    "w": 82,
+    "h": 113,
+    "src": [
+     1344,
+     348,
+     1438,
+     472
+    ]
+   },
+   "thumbs-up": {
+    "file": "dan/body-thumbs-up.png",
+    "w": 81,
+    "h": 111,
+    "src": [
+     1437,
+     349,
+     1530,
+     472
+    ]
+   },
+   "thinking": {
+    "file": "dan/body-thinking.png",
+    "w": 62,
+    "h": 111,
+    "src": [
+     921,
+     513,
+     994,
+     630
+    ]
+   },
+   "confused": {
+    "file": "dan/body-confused.png",
+    "w": 79,
+    "h": 119,
+    "src": [
+     1022,
+     504,
+     1113,
+     635
+    ]
+   },
+   "checking-documents": {
+    "file": "dan/body-checking-documents.png",
+    "w": 73,
+    "h": 107,
+    "src": [
+     1134,
+     516,
+     1219,
+     635
+    ]
+   },
+   "radio": {
+    "file": "dan/body-radio.png",
+    "w": 77,
+    "h": 110,
+    "src": [
+     1238,
+     513,
+     1327,
+     629
+    ]
+   },
+   "encouraging": {
+    "file": "dan/body-encouraging.png",
+    "w": 83,
+    "h": 108,
+    "src": [
+     1334,
+     515,
+     1429,
+     635
+    ]
+   },
+   "laughing": {
+    "file": "dan/body-laughing.png",
+    "w": 84,
+    "h": 118,
+    "src": [
+     1437,
+     505,
+     1533,
+     630
+    ]
+   }
+  },
+  "pose": {
+   "welcome": {
+    "file": "dan/pose-welcome.png",
+    "w": 153,
+    "h": 92,
+    "src": [
+     25,
+     702,
+     190,
+     805
+    ]
+   },
+   "airport-rules": {
+    "file": "dan/pose-airport-rules.png",
+    "w": 115,
+    "h": 92,
+    "src": [
+     201,
+     702,
+     328,
+     806
+    ]
+   },
+   "giving-directions": {
+    "file": "dan/pose-giving-directions.png",
+    "w": 141,
+    "h": 91,
+    "src": [
+     330,
+     703,
+     483,
+     806
+    ]
+   },
+   "checking-passport": {
+    "file": "dan/pose-checking-passport.png",
+    "w": 96,
+    "h": 96,
+    "src": [
+     494,
+     699,
+     602,
+     807
+    ]
+   },
+   "explaining": {
+    "file": "dan/pose-explaining.png",
+    "w": 128,
+    "h": 93,
+    "src": [
+     633,
+     701,
+     773,
+     805
+    ]
+   },
+   "giving-tips": {
+    "file": "dan/pose-giving-tips.png",
+    "w": 107,
+    "h": 97,
+    "src": [
+     786,
+     699,
+     905,
+     806
+    ]
+   },
+   "gentle-warning": {
+    "file": "dan/pose-gentle-warning.png",
+    "w": 118,
+    "h": 94,
+    "src": [
+     929,
+     700,
+     1059,
+     806
+    ]
+   },
+   "celebrating": {
+    "file": "dan/pose-celebrating.png",
+    "w": 107,
+    "h": 96,
+    "src": [
+     1086,
+     699,
+     1205,
+     807
+    ]
+   },
+   "airport-info": {
+    "file": "dan/pose-airport-info.png",
+    "w": 130,
+    "h": 95,
+    "src": [
+     1226,
+     700,
+     1367,
+     806
+    ]
+   },
+   "goodbye": {
+    "file": "dan/pose-goodbye.png",
+    "w": 113,
+    "h": 97,
+    "src": [
+     1387,
+     699,
+     1511,
+     806
+    ]
+   }
+  },
+  "turn": {
+   "front": {
+    "file": "dan/turn-front.png",
+    "w": 81,
+    "h": 176,
+    "src": [
+     382,
+     58,
+     475,
+     245
+    ]
+   },
+   "three-quarter": {
+    "file": "dan/turn-three-quarter.png",
+    "w": 82,
+    "h": 176,
+    "src": [
+     479,
+     58,
+     572,
+     245
+    ]
+   },
+   "side": {
+    "file": "dan/turn-side.png",
+    "w": 77,
+    "h": 175,
+    "src": [
+     571,
+     58,
+     660,
+     245
+    ]
+   },
+   "three-quarter-back": {
+    "file": "dan/turn-three-quarter-back.png",
+    "w": 80,
+    "h": 176,
+    "src": [
+     660,
+     58,
+     752,
+     245
+    ]
+   },
+   "back": {
+    "file": "dan/turn-back.png",
+    "w": 79,
+    "h": 177,
+    "src": [
+     753,
+     57,
+     844,
+     245
+    ]
+   }
+  },
+  "hero": {
+   "file": "dan/hero.png",
+   "w": 186,
+   "h": 283,
+   "src": [
+    186,
+    49,
+    378,
+    344
+   ]
+  },
+  "missing": []
+ },
+ "sunny": {
+  "head": {
+   "neutral": {
+    "file": "sunny/head-neutral.png",
+    "w": 85,
+    "h": 76,
+    "src": [
+     17,
+     395,
+     114,
+     483
+    ]
+   },
+   "happy": {
+    "file": "sunny/head-happy.png",
+    "w": 84,
+    "h": 75,
+    "src": [
+     106,
+     396,
+     202,
+     482
+    ]
+   },
+   "very-happy": {
+    "file": "sunny/head-very-happy.png",
+    "w": 85,
+    "h": 94,
+    "src": [
+     193,
+     376,
+     290,
+     482
+    ]
+   },
+   "laughing": {
+    "file": "sunny/head-laughing.png",
+    "w": 83,
+    "h": 75,
+    "src": [
+     279,
+     396,
+     374,
+     482
+    ]
+   },
+   "surprised": {
+    "file": "sunny/head-surprised.png",
+    "w": 82,
+    "h": 97,
+    "src": [
+     365,
+     374,
+     459,
+     482
+    ]
+   },
+   "curious": {
+    "file": "sunny/head-curious.png",
+    "w": 83,
+    "h": 102,
+    "src": [
+     450,
+     369,
+     544,
+     482
+    ]
+   },
+   "confused": {
+    "file": "sunny/head-confused.png",
+    "w": 84,
+    "h": 104,
+    "src": [
+     536,
+     368,
+     631,
+     483
+    ]
+   },
+   "thinking": {
+    "file": "sunny/head-thinking.png",
+    "w": 84,
+    "h": 77,
+    "src": [
+     621,
+     396,
+     717,
+     485
+    ]
+   },
+   "understand": {
+    "file": "sunny/head-understand.png",
+    "w": 84,
+    "h": 110,
+    "src": [
+     709,
+     362,
+     804,
+     482
+    ]
+   },
+   "excited": {
+    "file": "sunny/head-excited.png",
+    "w": 94,
+    "h": 102,
+    "src": [
+     795,
+     369,
+     901,
+     482
+    ]
+   },
+   "proud": {
+    "file": "sunny/head-proud.png",
+    "w": 92,
+    "h": 93,
+    "src": [
+     16,
+     520,
+     120,
+     624
+    ]
+   },
+   "touched": {
+    "file": "sunny/head-touched.png",
+    "w": 85,
+    "h": 77,
+    "src": [
+     105,
+     537,
+     202,
+     625
+    ]
+   },
+   "sad": {
+    "file": "sunny/head-sad.png",
+    "w": 84,
+    "h": 76,
+    "src": [
+     194,
+     538,
+     289,
+     626
+    ]
+   },
+   "disappointed": {
+    "file": "sunny/head-disappointed.png",
+    "w": 84,
+    "h": 75,
+    "src": [
+     280,
+     537,
+     376,
+     624
+    ]
+   },
+   "angry": {
+    "file": "sunny/head-angry.png",
+    "w": 86,
+    "h": 93,
+    "src": [
+     366,
+     519,
+     463,
+     624
+    ]
+   },
+   "worried": {
+    "file": "sunny/head-worried.png",
+    "w": 84,
+    "h": 86,
+    "src": [
+     451,
+     526,
+     546,
+     624
+    ]
+   },
+   "nervous": {
+    "file": "sunny/head-nervous.png",
+    "w": 83,
+    "h": 89,
+    "src": [
+     537,
+     524,
+     632,
+     624
+    ]
+   },
+   "shy": {
+    "file": "sunny/head-shy.png",
+    "w": 83,
+    "h": 74,
+    "src": [
+     624,
+     539,
+     719,
+     624
+    ]
+   },
+   "tired": {
+    "file": "sunny/head-tired.png",
+    "w": 83,
+    "h": 81,
+    "src": [
+     711,
+     539,
+     806,
+     632
+    ]
+   },
+   "sleepy": {
+    "file": "sunny/head-sleepy.png",
+    "w": 83,
+    "h": 94,
+    "src": [
+     798,
+     519,
+     892,
+     625
+    ]
+   }
+  },
+  "body": {
+   "neutral": {
+    "file": "sunny/body-neutral.png",
+    "w": 67,
+    "h": 109,
+    "src": [
+     921,
+     360,
+     1000,
+     480
+    ]
+   },
+   "happy": {
+    "file": "sunny/body-happy.png",
+    "w": 89,
+    "h": 108,
+    "src": [
+     1013,
+     360,
+     1114,
+     479
+    ]
+   },
+   "laughing": {
+    "file": "sunny/body-laughing.png",
+    "w": 68,
+    "h": 100,
+    "src": [
+     1123,
+     368,
+     1203,
+     479
+    ]
+   },
+   "surprised": {
+    "file": "sunny/body-surprised.png",
+    "w": 82,
+    "h": 117,
+    "src": [
+     1221,
+     351,
+     1315,
+     480
+    ]
+   },
+   "thinking": {
+    "file": "sunny/body-thinking.png",
+    "w": 68,
+    "h": 105,
+    "src": [
+     1329,
+     363,
+     1409,
+     473
+    ]
+   },
+   "excited": {
+    "file": "sunny/body-excited.png",
+    "w": 86,
+    "h": 120,
+    "src": [
+     1426,
+     348,
+     1524,
+     478
+    ]
+   },
+   "sad": {
+    "file": "sunny/body-sad.png",
+    "w": 67,
+    "h": 100,
+    "src": [
+     921,
+     526,
+     1000,
+     636
+    ]
+   },
+   "disappointed": {
+    "file": "sunny/body-disappointed.png",
+    "w": 69,
+    "h": 98,
+    "src": [
+     1018,
+     527,
+     1099,
+     631
+    ]
+   },
+   "angry": {
+    "file": "sunny/body-angry.png",
+    "w": 82,
+    "h": 112,
+    "src": [
+     1117,
+     513,
+     1211,
+     635
+    ]
+   },
+   "confused": {
+    "file": "sunny/body-confused.png",
+    "w": 79,
+    "h": 112,
+    "src": [
+     1218,
+     512,
+     1309,
+     630
+    ]
+   },
+   "shy": {
+    "file": "sunny/body-shy.png",
+    "w": 70,
+    "h": 95,
+    "src": [
+     1328,
+     530,
+     1410,
+     637
+    ]
+   },
+   "sleepy": {
+    "file": "sunny/body-sleepy.png",
+    "w": 81,
+    "h": 112,
+    "src": [
+     1428,
+     514,
+     1521,
+     637
+    ]
+   }
+  },
+  "pose": {
+   "greeting": {
+    "file": "sunny/pose-greeting.png",
+    "w": 106,
+    "h": 104,
+    "src": [
+     26,
+     715,
+     144,
+     830
+    ]
+   },
+   "exploring": {
+    "file": "sunny/pose-exploring.png",
+    "w": 92,
+    "h": 98,
+    "src": [
+     152,
+     719,
+     256,
+     829
+    ]
+   },
+   "notebook": {
+    "file": "sunny/pose-notebook.png",
+    "w": 83,
+    "h": 97,
+    "src": [
+     281,
+     720,
+     376,
+     829
+    ]
+   },
+   "taking-photo": {
+    "file": "sunny/pose-taking-photo.png",
+    "w": 94,
+    "h": 100,
+    "src": [
+     394,
+     716,
+     500,
+     828
+    ]
+   },
+   "reading": {
+    "file": "sunny/pose-reading.png",
+    "w": 87,
+    "h": 96,
+    "src": [
+     625,
+     719,
+     723,
+     827
+    ]
+   },
+   "laptop": {
+    "file": "sunny/pose-laptop.png",
+    "w": 95,
+    "h": 95,
+    "src": [
+     750,
+     720,
+     856,
+     826
+    ]
+   },
+   "discovering": {
+    "file": "sunny/pose-discovering.png",
+    "w": 103,
+    "h": 94,
+    "src": [
+     879,
+     710,
+     994,
+     815
+    ]
+   },
+   "idea": {
+    "file": "sunny/pose-idea.png",
+    "w": 108,
+    "h": 125,
+    "src": [
+     1013,
+     692,
+     1133,
+     826
+    ]
+   },
+   "celebrating": {
+    "file": "sunny/pose-celebrating.png",
+    "w": 97,
+    "h": 114,
+    "src": [
+     1141,
+     702,
+     1250,
+     827
+    ]
+   },
+   "ready-to-go": {
+    "file": "sunny/pose-ready-to-go.png",
+    "w": 100,
+    "h": 113,
+    "src": [
+     1262,
+     712,
+     1372,
+     837
+    ]
+   },
+   "encouraging": {
+    "file": "sunny/pose-encouraging.png",
+    "w": 100,
+    "h": 100,
+    "src": [
+     1403,
+     717,
+     1514,
+     828
+    ]
+   }
+  },
+  "turn": {
+   "front": {
+    "file": "sunny/turn-front.png",
+    "w": 89,
+    "h": 147,
+    "src": [
+     382,
+     63,
+     483,
+     216
+    ]
+   },
+   "three-quarter": {
+    "file": "sunny/turn-three-quarter.png",
+    "w": 86,
+    "h": 147,
+    "src": [
+     482,
+     64,
+     580,
+     217
+    ]
+   },
+   "side": {
+    "file": "sunny/turn-side.png",
+    "w": 82,
+    "h": 160,
+    "src": [
+     575,
+     66,
+     668,
+     235
+    ]
+   },
+   "three-quarter-back": {
+    "file": "sunny/turn-three-quarter-back.png",
+    "w": 85,
+    "h": 149,
+    "src": [
+     667,
+     62,
+     764,
+     217
+    ]
+   },
+   "back": {
+    "file": "sunny/turn-back.png",
+    "w": 86,
+    "h": 165,
+    "src": [
+     760,
+     62,
+     858,
+     235
+    ]
+   }
+  },
+  "hero": {
+   "file": "sunny/hero.png",
+   "w": 186,
+   "h": 300,
+   "src": [
+    192,
+    46,
+    386,
+    348
+   ]
+  },
+  "missing": [
+   "pose: Membaca (Planning) shows only a map, no Sunny"
+  ]
+ }
+}

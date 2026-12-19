@@ -14,6 +14,8 @@ Versi baru bisa langsung dipasang di atas versi lama tanpa menghapus aplikasinya
 
 - `www/`: aplikasinya (index.html, materi s1 sampai s5, dan kamus dict.json).
 - `assets/`: ikon, layar pembuka, dan ikon kecil notifikasi.
+- `www/assets/mascots/`: semua gambar maskot (Mochi, Mia, Dan, Sunny).
+- `mascot-sheets/`: lembar karakter asli, sumber gambar maskot.
 - `scripts/`: font offline, izin mikrofon dan penyimpanan, ikon notifikasi, dan nomor versi.
 - `keystore/`: kunci tanda tangan aplikasi. Jangan dihapus, supaya update bisa dipasang di atas versi lama.
 - `.github/workflows/build-apk.yml`: resep pembuat APK.
