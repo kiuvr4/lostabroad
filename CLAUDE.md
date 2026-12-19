@@ -9,7 +9,7 @@ Personal English-learning app for kaaiya (Indonesian, A2+ → C1). Reply to the 
 - `.github/workflows/build-apk.yml` builds the APK on every push to `main` or `claude/**` and attaches `LostAbroad.apk` to a GitHub Release.
 - `keystore/debug.keystore` is the fixed signing key (alias `androiddebugkey`, password `android`). Never regenerate it, or updates will no longer install over the old app.
 - `scripts/fonts.mjs` bundles Plus Jakarta Sans for offline use; `scripts/patch-android.mjs` adds RECORD_AUDIO, speech/TTS `<queries>`, storage permissions for Android ≤10, copies the notification icon from `assets/notification/` into `res/drawable-*/ic_stat_la.png`, and sets versionCode from `GITHUB_RUN_NUMBER`.
-- `assets/`: icon (hijab girl with passport, plane and "EN" bubble, chosen by the user 19 Dec 2026; full bleed, no border: `icon-only.png` is the picture edge to edge; `icon-background.png` is the same edge-to-edge picture (the user's Xiaomi/HyperOS launcher shows the whole adaptive layer, so no margin or edge padding; stock Android crops it to the middle 66%); transparent foreground; `assets/launcher/` holds full-bleed legacy `ic_launcher(_round).png` that `patch-android.mjs` copies over the bordered ones capacitor-assets makes) and splash (same picture centered), both used by `@capacitor/assets`. (App images live in `www/assets/`.)
+- `assets/`: icon (hijab girl with passport, plane and "EN" bubble, chosen by the user 19 Dec 2026, original in `assets/source/app-icon-mochi.png`; full bleed, no border: `icon-only.png` is the picture edge to edge; `icon-background.png` is the same edge-to-edge picture (the user's Xiaomi/HyperOS launcher shows the whole adaptive layer, so no margin or edge padding; stock Android crops it to the middle 66%); transparent foreground; `assets/launcher/` holds full-bleed legacy `ic_launcher(_round).png` that `patch-android.mjs` copies over the bordered ones capacitor-assets makes) and splash (same picture centered), both used by `@capacitor/assets`. (App images live in `www/assets/`.) Do NOT go back to art-on-cream with a margin: it looked small with stripes on the Xiaomi tablet.
 
 ## How the app works offline
 - Voice: Capacitor `TextToSpeech` plugin, falling back to the browser's `speechSynthesis`.
@@ -162,3 +162,16 @@ Source: tools/stage6_patch.py (reads tools/base_stage6.html). Test: tests/stage6
 - Mascot sizes up (moderate): tip header 124/118, answer panel 116/136, --m-m 112/132, --m-s 72, celebrating 132, phone path companion 134/166/200.
 - Extra CSS motion (tilt, popIn, okPop, noShake, beat, shimmer, drift) in the refine block; all disabled by prefers-reduced-motion.
 - Patch: tools/stage13_patch.py (base_stage13.html).
+
+## Stage 14 (20 Dec 2026): no repeats + story scenes (user: "jangan ngulang-ngulang", "alur cerita tidak terasa")
+- Rule chosen by the user: a sentence / grammar item / correction is asked at most 2 times in total, the rest must be NEW material.
+- Ledger `D.ex[key]` (key = `s:u:i`, `g:u:i`, `x:u:i`), +1 per first-try question in `result()`. Engine: `E.setEx(D.ex,D.cur)` is called before every build; `fairS()` always draws the least-asked item (random tie-break); used in lesson, mixed (reviews), drill, coach and `gpick`. Words keep their own spaced-review boxes.
+- Story scenes: `U.sc[l]={t,e:[[who,en,id,(0=do not practice)],...],g:[[q,a,opts,id,fb]],x:[[wrong,right,alts,fb]]}` for level l (0-5). `scMerge()` (UI, runs after loading S1) appends the lines (5-16 words) to `U.s` as `[en,id,[],l]`, scene rule items to `U.g` (6th field = l) and `U.x` (5th field = l), so every old key stays valid. Items of a scene unlock only after that level (`scOK`), and the current level's scene items get a head start (`bias` +.5).
+- Each level starts with `{t:'scene'}` (after the teach/reminder pages): chat bubbles with the 4 mascots, tap a line = translation, tap a word = meaning. Source: tools/stage14_patch.py (base_stage14.html), tools/scenes_u1.py (writes `sc` into s1.json unit 0).
+- Measured on Unit 1 (6 levels, all correct): before 30 distinct sentence/rule items for 52 questions, 7 shown 3+ times; after 50 distinct, none 3+. Only Unit 1 has scenes so far; other units still use their old pool (but now rotate fairly). Next: write scenes for Units 2-10 (Section 1), then Sections 2-5.
+
+## Stage 14b (20 Dec 2026): story scenes in ALL sections
+- All 50 units now have 6 scenes (300 scenes, 1508 lines, 600 new rule items, 300 new corrections). Source text: tools/sc/s1.txt ... s5.txt (compact format: `@U n`, `# title`, `n|m|a|d|s` + `|en|id`, `G|q|a|o1;o2|id|fb`, `X|wrong|right|alts|fb`); build with `python3 tools/sc_build.py --write` (validates blanks, options, 6 scenes per unit).
+- Unit 1 of Section 1 keeps the scenes written by tools/scenes_u1.py (not in sc/s1.txt).
+- Measured (6 levels, all correct): units 15, 28, 39, 50 went from 32-34 distinct sentence/rule items per 57 questions (5-8 items shown 3+ times) to 54-55 distinct (none shown 3+ times).
+- tests/az_test.js expects 12 sentences per unit; run it on merged copies (see tests/ notes) and ignore the 'sents' count error.

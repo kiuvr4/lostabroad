@@ -934,6 +934,12 @@ button:focus-visible,.opt:focus-visible,.chip:focus-visible,.tile:focus-visible,
 .sidem .sbub{animation:popIn .5s cubic-bezier(.3,.7,.4,1) .2s backwards,floatY 5s ease-in-out 1s infinite}
 .endsc .crew .msc img{animation:tilt 6s ease-in-out 2s infinite}
 #scn.on{animation:drift 38s ease-in-out infinite alternate}
+
+/* stage14: story scene at the start of a level */
+.gth.scn{margin:6px 0 12px;font-size:24px;display:block;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--ink)}
+.msgs.scene{padding-bottom:8px}
+.msgs.scene>*{animation:popIn .45s cubic-bezier(.3,.7,.4,1) backwards}
+.msgs.scene>*:nth-child(2){animation-delay:.1s}.msgs.scene>*:nth-child(3){animation-delay:.2s}.msgs.scene>*:nth-child(4){animation-delay:.3s}.msgs.scene>*:nth-child(5){animation-delay:.4s}.msgs.scene>*:nth-child(6){animation-delay:.5s}.msgs.scene>*:nth-child(7){animation-delay:.6s}.msgs.scene>*:nth-child(8){animation-delay:.7s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <div id="scn" aria-hidden="true"></div>
@@ -972,7 +978,15 @@ function seqm(T,H){const go=(ti,hj,first)=>{if(ti===T.length)return true;const t
   const lim=first?H.length:2;for(let s=0;s<=lim&&hj+s<H.length;s++){if(s>0&&!first&&NEG.has(H[hj+s-1]))break;if(H[hj+s]===t&&go(ti+1,hj+s+1,false))return true}return false};return go(0,0,true)}
 function matchAns(tpls,alts){return (alts||[]).filter(Boolean).some(a=>{const H=canon(a);return H.length>0&&tpls.some(t=>seqm(canon(t),H))})}
 const words=(U,u)=>U.w.map((w,i)=>({en:w[0],id:w[1],u,i}));
-const sents=(U,u)=>U.s.map((s,i)=>({en:s[0],id:s[1],alt:s[2]||[],u,i}));
+const sents=(U,u)=>U.s.map((s,i)=>({en:s[0],id:s[1],alt:s[2]||[],u,i,sc:s[3]}));
+/* exposure ledger: no sentence, rule item or correction is asked more than twice. Items asked least come first; story-scene items of the current level get a head start. */
+const EXP={d:{},cur:0};
+const setEx=(d,c)=>{EXP.d=d||{};EXP.cur=c||0};
+const scOK=(u,sc,l)=>sc==null||(l!=null?sc<=l:EXP.cur>u*6+sc);
+const scope=(Ss,u,l)=>Ss.filter(x=>scOK(u,x.sc,l));
+const sk=x=>'s:'+x.u+':'+x.i;
+function fairS(a,kf,bias){const loc={};return()=>{let best=null,bs=1e9;for(const x of shuf(a)){const k=kf(x),e=(EXP.d[k]||0)+(loc[k]||0)-(bias?bias(x):0);if(e<bs){bs=e;best=x}}if(best){const k=kf(best);loc[k]=(loc[k]||0)+1}return best}}
+function withScene(L,U,u,l){if(!U||!U.sc||!U.sc[l]||L.some(x=>x.t==='scene'))return L;let k=0;while(k<L.length&&L[k].t==='teach')k++;L=L.slice();L.splice(k,0,{t:'scene',u,l});return L}
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const PROP=/^(I|Mia|Rina|Dan|London|Indonesia|Indonesian|Japan|England|English|TV|Tokyo)$/;
 const FAM=[{k:['am','is','are'],o:['am','is','are']},{k:['do','does'],o:['do','does','are']},{k:['have','has'],o:['have','has','is']},{k:['was','were'],o:['was','were','is']}];
@@ -1003,29 +1017,32 @@ const mk={
   return{t:'fill',s,pre:(raw.slice(0,x.i).join(' ')+' '+r.slice(0,at)).trim(),suf:r.slice(at+x.t.length),post:raw.slice(x.i+1).join(' '),a:fm(x.t.toLowerCase()),o:shuf(x.o).map(fm)}}
 };
 function fin(L,o){return L.filter(Boolean).map(x=>o&&o.tts===false?(x.t==='listen'?Object.assign({},x,{t:'pickEn'}):x.t==='dict'?Object.assign({},x,{t:'type'}):x):x)}
-function gpick(U,u){const G=(U.g||[]).map((g,i)=>[g,i]),X=(U.x||[]).map((x,i)=>[x,i]);const gs=sampler(G),xs=sampler(X);return{g:()=>{if(!G.length)return null;const p=gs();return mk.gram(p[0],u,p[1])},x:()=>{if(!X.length)return null;const p=xs();return mk.corr(p[0],u,p[1])}}}
-function glesson(S,u,l,o){const U=S.units[u],W=words(U,u),Ss=sents(U,u),sent=sampler(Ss),wd=sampler(W),P=gpick(U,u),per=Math.ceil(W.length/3);
+function gpick(U,u,l){const G=(U.g||[]).map((g,i)=>[g,i]).filter(p=>scOK(u,p[0][5],l)),X=(U.x||[]).map((x,i)=>[x,i]).filter(p=>scOK(u,p[0][4],l));const gs=fairS(G,p=>'g:'+u+':'+p[1],l==null?null:p=>p[0][5]===l?.5:0),xs=fairS(X,p=>'x:'+u+':'+p[1],l==null?null:p=>p[0][4]===l?.5:0);return{g:()=>{if(!G.length)return null;const p=gs();return p?mk.gram(p[0],u,p[1]):null},x:()=>{if(!X.length)return null;const p=xs();return p?mk.corr(p[0],u,p[1]):null}}}
+function glesson(S,u,l,o){return withScene(glesson0(S,u,l,o),S.units[u],u,l)}
+function lesson(S,u,l,o){return withScene(lesson0(S,u,l,o),S.units[u],u,l)}
+function glesson0(S,u,l,o){const U=S.units[u],W=words(U,u),Ss=scope(sents(U,u),u,l),cb=x=>x.sc===l?.5:0,sent=fairS(Ss,sk,cb),wd=sampler(W),P=gpick(U,u,l),per=Math.ceil(W.length/3);
+ const shG=fairS(Ss.filter(x=>tok(x.en).length<=9),sk,cb);
  const rep=(f,n)=>Array.from({length:n},f);
  if(l<3){const nw=W.slice(l*per,l*per+per),L=[];if(l===0&&!(o&&o.seen))L.push({t:'teach',u,pg:0},{t:'teach',u,pg:1},{t:'teach',u,pg:2});else L.push({t:'teach',u,pg:'r'});
   nw.forEach((w,i)=>{L.push(mk.intro(w,Ss));L.push(i%3===2?mk.listen(w,W):i%3===1?mk.pickEn(w,W):mk.pick(w,W))});
   if(nw.length>=3)L.push(mk.match(shuf(nw).slice(0,5)));
   const tail=rep(P.g,l===0?4:4).concat(rep(P.x,l===0?1:2));if(l===2)tail.push(mk.tap(sent(),Ss,W),mk.tap(sent(),Ss,W));
   return fin(L.concat(shuf(tail)),o)}
- const A={tap:()=>mk.tap(sent(),Ss,W),fill:()=>{const s=sent();return mk.fill(s,W)||mk.tap(s,Ss,W)},trans:()=>mk.trans(sent(),Ss),ls:()=>mk.listen(sent(),Ss),type:()=>mk.type(sent()),dict:()=>mk.dict(sent()),match:()=>mk.match(shuf(W).slice(0,5)),g:P.g,x:P.x,say:()=>mk.say(sampler(Ss.filter(x=>tok(x.en).length<=9))())};
+ const A={tap:()=>mk.tap(sent(),Ss,W),fill:()=>{const s=sent();return mk.fill(s,W)||mk.tap(s,Ss,W)},trans:()=>mk.trans(sent(),Ss),ls:()=>mk.listen(sent(),Ss),type:()=>mk.type(sent()),dict:()=>mk.dict(sent()),match:()=>mk.match(shuf(W).slice(0,5)),g:P.g,x:P.x,say:()=>mk.say(shG())};
  const plan=[['tap','tap','fill','trans','ls','type','g','g','g','x','x'],['dict','type','tap','fill','trans','g','g','g','x','x','x'],['type','dict','tap','match','g','g','g','x','x','x','x']][l-3];
  return fin([{t:'teach',u,pg:'r'}].concat(shuf(plan.concat(o&&o.mic&&l>=4?['say']:[])).map(k=>A[k]())),o)}
-function lesson(S,u,l,o){const U=S.units[u],W=words(U,u),Ss=sents(U,u),sent=sampler(Ss),wd=sampler(W);if(U.g&&U.g.length)return glesson(S,u,l,o);
+function lesson0(S,u,l,o){const U=S.units[u],W=words(U,u),Ss=scope(sents(U,u),u,l),cb=x=>x.sc===l?.5:0,sent=fairS(Ss,sk,cb),wd=sampler(W);if(U.g&&U.g.length)return glesson(S,u,l,o);
  if(l<3){const nw=W.slice(l*6,l*6+6),old=W.slice(0,l*6),L=[];
   nw.forEach((w,i)=>{L.push(mk.intro(w,Ss));L.push(i%3===2?mk.listen(w,W):i%3===1?mk.pickEn(w,W):mk.pick(w,W))});
   L.push(mk.match(shuf(nw).slice(0,5)),mk.pick(rnd(old.length?old:nw),W),mk.listen(rnd(nw),W));
   if(l===2)L.push(mk.tap(sent(),Ss,W),mk.tap(sent(),Ss,W));
   return fin(L,o)}
- const shortS=sampler(Ss.filter(x=>tok(x.en).length<=8));
+ const shortS=fairS(Ss.filter(x=>tok(x.en).length<=8),sk,cb);
  const A={say:()=>mk.say(shortS()),tap:()=>mk.tap(sent(),Ss,W),fill:()=>{const s=sent();return mk.fill(s,W)||mk.tap(s,Ss,W)},trans:()=>mk.trans(sent(),Ss),ls:()=>mk.listen(sent(),Ss),lw:()=>mk.listen(wd(),W),type:()=>mk.type(sent()),dict:()=>mk.dict(sent()),pe:()=>mk.pickEn(wd(),W),match:()=>mk.match(shuf(W).slice(0,5))};
  const plan=[['tap','tap','tap','fill','fill','trans','trans','ls','match','type'],['dict','dict','type','type','tap','tap','fill','ls','trans','pe'],['type','type','type','dict','dict','tap','tap','tap','fill','match','trans','lw']][l-3];
  const L=shuf(plan.concat(o&&o.mic&&l>=4?['say']:[])).map(k=>A[k]());if(l===4)L.unshift({t:'tip',tip:U.tip});return fin(L,o)}
-function mixed(S,uMax,plan,filt,o){const W=[],Ss=[];for(let k=0;k<=uMax;k++){W.push.apply(W,words(S.units[k],k));if(!filt||filt(k))Ss.push.apply(Ss,sents(S.units[k],k))}
- const uW=k=>words(S.units[k],k),uS=k=>sents(S.units[k],k),sm=sampler(Ss),wm=sampler(W);
+function mixed(S,uMax,plan,filt,o){const W=[],Ss=[];for(let k=0;k<=uMax;k++){W.push.apply(W,words(S.units[k],k));if(!filt||filt(k))Ss.push.apply(Ss,scope(sents(S.units[k],k),k))}
+ const uW=k=>words(S.units[k],k),uS=k=>scope(sents(S.units[k],k),k),sm=fairS(Ss,sk),wm=sampler(W);
  return plan.map(k=>{if(k==='lw'){const w=wm();return mk.listen(w,uW(w.u))}const s=sm();return k==='tap'?mk.tap(s,uS(s.u),uW(s.u)):k==='type'?mk.type(s):k==='dict'?mk.dict(s):k==='fill'?(mk.fill(s,uW(s.u))||mk.tap(s,uS(s.u),uW(s.u))):mk.trans(s,uS(s.u))})}
 function fromRefs(S,keys,o){return fin(keys.map((k,n)=>{const p=k.split(':'),u=+p[1],i=+p[2],U=S.units[u];if(!U)return null;const W=words(U,u);
  if(p[0]==='w'){const w=W[i];return w?Object.assign([mk.pick,mk.pickEn,mk.listen][n%3](w,W),{wk:k}):null}
@@ -1036,7 +1053,7 @@ function fix(S,D,o){const w=D.weak||{},t=o&&o.today||0;const ks=o&&o.keys?o.keys
 function drill(S,D,u,o){const U=S.units[u];if(!U)return[];const wk=D.weak||{},pre=':'+u+':';
  const L=fromRefs(S,Object.keys(wk).filter(k=>k.indexOf(pre)===1).sort((a,b)=>wk[b].n-wk[a].n).slice(0,4),o);const need=10-L.length;
  if(U.g&&U.g.length){const P=gpick(U,u);for(let n=0;n<need;n++)L.push(n%3===2?(P.x()||P.g()):P.g())}
- else{const W=words(U,u),Ss=sents(U,u),sent=sampler(Ss),wd=sampler(W);for(let n=0;n<need;n++){const s=sent();L.push([()=>mk.tap(s,Ss,W),()=>mk.type(s),()=>mk.fill(s,W)||mk.tap(s,Ss,W),()=>mk.pick(wd(),W)][n%4]())}}
+ else{const W=words(U,u),Ss=scope(sents(U,u),u),sent=fairS(Ss,sk),wd=sampler(W);for(let n=0;n<need;n++){const s=sent();L.push([()=>mk.tap(s,Ss,W),()=>mk.type(s),()=>mk.fill(s,W)||mk.tap(s,Ss,W),()=>mk.pick(wd(),W)][n%4]())}}
  return fin(shuf(L),o)}
 function speak(S,u,o){const U=S.units[u],qa=shuf((U.sp||[]).map(x=>({t:'ans',sp:1,q:x[0],id:x[1],a:x[2],m:x[3]})));if(!o||!o.mic)return qa;
  const sy=shuf(sents(U,u).filter(x=>tok(x.en).length<=8)).slice(0,4).map(mk.say),L=[];let a=0,b=0;
@@ -1055,7 +1072,7 @@ function coach(S,D,o){const t=o.today,cur=Math.max(1,D.cur),uMax=Math.min(S.unit
  for(let i=0;i<n;i++){let it=null;
   if(f==='g'){const gr=gU.slice(-3),k=Math.random()<.7?rnd(gr):rnd(gU),P=gpick(S.units[k],k);it=i%3===2?(P.x()||P.g()):P.g()}
   else if(f==='v'){const k=pu(),Wu=words(S.units[k],k),pool=Wu.filter(w=>D.words[w.en]);it=[mk.pick,mk.pickEn][i%2](rnd(pool.length?pool:Wu),Wu)}
-  else{const k=rnd(sU.slice(-4).concat(sU)),U=S.units[k],Ss=sents(U,k),Wu=words(U,k),s=rnd(Ss);
+  else{const k=rnd(sU.slice(-4).concat(sU)),U=S.units[k],Ss=scope(sents(U,k),k),Wu=words(U,k),s=fairS(Ss,sk)();
    if(f==='l')it=i%2?mk.dict(s):mk.listen(rnd(Wu),Wu);
    else if(f==='s'){const sh=Ss.filter(x=>tok(x.en).length<=9);it=mk.say(rnd(sh.length?sh:Ss))}
    else it=[()=>mk.tap(s,Ss,Wu),()=>mk.type(s),()=>mk.trans(s,Ss)][i%3]()}
@@ -1113,7 +1130,7 @@ function matchWord(target,avoid,alts){const t=canon(target),av=avoid?canon(avoid
  const ok=(alts||[]).filter(Boolean).some(a=>{const H=canon(a);const has=t.every(x=>H.includes(x));if(av.length&&av.every(x=>H.includes(x)))hitAvoid=true;return has&&!(av.length&&av.every(x=>H.includes(x))&&!has)});
  return{ok,hitAvoid}}
 function gradeFix(g,acc,wrong){const r=grade(g,acc);const n=norm(g);if(n&&n===norm(wrong))return{ok:false,same:true};if(!r.ok||!r.typo)return r;const W=new Set(norm(wrong).split(' ')),G=n.split(' ');return acc.some(a=>norm(a).split(' ').filter(t=>!W.has(t)).every(t=>G.includes(t)))?r:{ok:false}}
-return{gpick,norm,loose,grade,lev,tok,shuf,words,sents,lesson,jump,practice,mk,canon,matchSay,matchAns,fromRefs,fix,drill,coach,speak,lab,LAB,matchWord,gradeFix};
+return{setEx,EXP,gpick,norm,loose,grade,lev,tok,shuf,words,sents,lesson,jump,practice,mk,canon,matchSay,matchAns,fromRefs,fix,drill,coach,speak,lab,LAB,matchWord,gradeFix};
 })();
 </script>
 
@@ -1624,7 +1641,7 @@ let L=null;
 function startL(mode,u,l){regen();closeSheet();
  if(mode==='lesson'&&D.hearts<=0)return go('nohearts');
  L=null;const o={tts:canTTS(),mic:micOK(),today:today(),seen:mode==='lesson'&&u*6+l<D.cur};if(mode==='fix'&&V.fk){o.keys=V.fk;V.fk=null}
- const q=mode==='lesson'?E.lesson(S1,u,l,o):mode==='jump'?E.jump(S1,u,o):mode==='fix'?E.fix(S1,D,o):mode==='drill'?E.drill(S1,D,u,o):mode==='today'?E.coach(S1,D,Object.assign(o,{focus:focusSk(),gdue:grDue(),size:{s:7,n:12,l:20}[D.sess||'n']})):mode==='wrev'?E.shuf(E.fromRefs(S1,wForgot().map(x=>x.k),o).map(x=>Object.assign(x,x.w&&D.words[x.w.en]?{srs:x.w.en}:{}))):mode==='speak'?E.speak(S1,u,o):mode==='snd'?E.lab(u,o):E.practice(S1,D,o);
+ if(!D.ex)D.ex={};E.setEx(D.ex,D.cur); const q=mode==='lesson'?E.lesson(S1,u,l,o):mode==='jump'?E.jump(S1,u,o):mode==='fix'?E.fix(S1,D,o):mode==='drill'?E.drill(S1,D,u,o):mode==='today'?E.coach(S1,D,Object.assign(o,{focus:focusSk(),gdue:grDue(),size:{s:7,n:12,l:20}[D.sess||'n']})):mode==='wrev'?E.shuf(E.fromRefs(S1,wForgot().map(x=>x.k),o).map(x=>Object.assign(x,x.w&&D.words[x.w.en]?{srs:x.w.en}:{}))):mode==='speak'?E.speak(S1,u,o):mode==='snd'?E.lab(u,o):E.practice(S1,D,o);
  if(mode==='lesson'&&l>=1&&u>0&&q.length)mixIn(q,u);  if(mode==='lesson'&&l===5){const x=ownItem(u);if(x)q.splice(Math.max(1,q.length-1),0,x)}  if(mode==='speak'&&S1.units[u]&&S1.units[u].ai)q.forEach(x=>{if(x.t==='ans')x.role=S1.units[u].ai});  if(mode==='today'&&(D.sess||'n')!=='s'){const x=ownItem(ownUnit());if(x)q.push(x)}  if(!q.length){if(mode==='snd'){toast('Sound Lab needs audio. Turn on the sound to practice.');return}toast(mode==='fix'?'Nothing to fix right now. Nice!':mode==='drill'?'Nothing to drill here yet.':'Finish your first level to unlock practice!');return}
  L={mode,u,l,q,i:0,n0:q.length,doneN:0,wrong:0,first:0,graded:0,lives:3,combo:0,t0:Date.now(),state:'ans',noAudio:false,noMic:false,fixed:0,mast:0,spN:0,spOK:0};
  go('lesson')}
@@ -1646,6 +1663,8 @@ function exHtml(en,id,k){const hl=esc(en).replace(new RegExp('(^|[^A-Za-z])('+re
  return `<div class="nex exc pop"><span class="exb">Example</span><div class="exr"><b>${hl}</b>${spb(en)}</div><div class="sm mut">${esc(id||'')}</div>${sn}</div>`}
 function exCard(it){const w=it.w;if(!w)return '';const f=exFor(w,it.mix!=null?it.mix:L.u);if(!f)return '';return exHtml(f.en,f.id,f.k)}
 const RN={
+ scene:it=>{const U=S1.units[it.u],c=U&&U.sc&&U.sc[it.l];if(!c)return '';
+  return `<span class="newb">${I(IC.book,14)} Story · ${esc(U.t)} · ${it.l+1} of 6</span><h2 class="gth scn">${esc(c.t)}</h2><div class="msgs scene">${c.e.map(e=>stBub(e)).join('')}</div><p class="gnote">Sentuh kalimat untuk terjemahan. Sentuh sebuah kata untuk artinya.</p>`},
  intro:it=>sideM('Listen, then say it out loud.','greeting')+`<div class="vhead">${MascotInteraction('material',MS.m,'')}<div class="vbub"><span class="newb">${F(SPRK,14)} New word</span><div class="vtip">Listen, then say it out loud.</div></div></div><div class="nw pop">${canTTS()?`<button class="bigspk" data-act="say" data-t="${esc(it.w.en)}" aria-label="Listen">${I(IC.spk,38)}</button>`:''}<div class="nwen">${esc(it.w.en)}</div><div class="nwid">${esc(it.w.id)}</div></div>${it.ex?exHtml(it.ex.en,it.ex.id,it.w.en):''}`,
  pick:it=>sideM(sideTip.pick())+qh('What does this mean?')+pbub(`<div style="display:flex;gap:10px;align-items:center">${spb(it.w.en)}<span>${esc(it.w.en)}</span></div>`)+opts(it.o),
  pickEn:it=>sideM(sideTip.pickEn())+qh('Which one means this?')+pbub(esc(it.w.id),'think')+opts(it.o),
@@ -1683,7 +1702,7 @@ function show(){while(L.i<L.q.length&&(L.q[L.i].t==='say'||L.q[L.i].t==='sayw')&
  $('#pg').style.width=Math.max(4,L.doneN/L.n0*100)+'%';
  const lb=$('#lb');lb.className='lbody';lb.innerHTML=RN[it.t](it);lb.classList.toggle('side',!!lb.querySelector('.sidem'));lb.classList.add('enter');if(it.mix!=null&&S1.units[it.mix])lb.insertAdjacentHTML('afterbegin',`<span class="mixb">${I(IC.redo,13)} Quick review · ${esc(S1.units[it.mix].t)}</span>`);
  const lf=$('#lf');lf.className='lfoot';
- lf.innerHTML=it.t==='say'||it.t==='sayw'||(it.t==='ans'&&micOK()&&!it.own)?`<button class="btn ghost" data-act="nomic">Can’t speak now</button>`:it.t==='intro'||it.t==='tip'||it.t==='stip'||it.t==='teach'?`<button class="btn" data-act="cont">${it.t==='teach'&&it.pg===2?'Start practicing':'Continue'}</button>`:it.t==='match'?`<button class="btn" id="ck" data-act="cont" disabled>Continue</button>`
+ lf.innerHTML=it.t==='say'||it.t==='sayw'||(it.t==='ans'&&micOK()&&!it.own)?`<button class="btn ghost" data-act="nomic">Can’t speak now</button>`:it.t==='intro'||it.t==='tip'||it.t==='stip'||it.t==='teach'||it.t==='scene'?`<button class="btn" data-act="cont">${it.t==='teach'&&it.pg===2?'Start practicing':'Continue'}</button>`:it.t==='match'?`<button class="btn" id="ck" data-act="cont" disabled>Continue</button>`
   :`<div class="frow"><button class="btn ghost" data-act="${it.t==='listen'||it.t==='dict'?'noaud':'skipq'}">${it.t==='listen'||it.t==='dict'?'Can’t listen':'Skip'}</button><button class="btn" id="ck" data-act="check" disabled>Check</button></div>`;
  if(it.t==='tap')tiles();
  if(it.t==='corr'){$('#ck').disabled=false;const ta=$('#ta');if(ta&&matchMedia('(pointer:fine)').matches){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}}
@@ -1724,6 +1743,7 @@ function check(){const it=L.it;let ok=false,given='',corr='',typo=null;
 function mistQ(it){const x=it.w||it.s;if(it.t==='gram')return `Grammar: "${it.q}"`;if(it.t==='corr')return `Fix: "${it.wrong}"`;if(it.lab)return it.t==='stress'?`Stress: "${it.say}"`:it.t==='endq'?`Ending sound: "${it.say}"`:`Listening: "${it.say}"`;return it.t==='pick'?`What does "${x.en}" mean?`:it.t==='pickEn'?`Which one means "${x.id}"?`:it.t==='listen'||it.t==='dict'?`Listening: "${x.en}"`:it.t==='trans'?`Translate: "${x.en}"`:`Translate: "${x.id}"`}
 function result(ok,given,corr,typo){const it=L.it;L.snap=ok?null:snapFor(it,given);L.state='fb';$('#lb').classList.add('locked');if(it.t==='pick'||it.t==='pickEn'){const c=exCard(it);if(c)$('#lb').insertAdjacentHTML('beforeend',c)}
  const sp=!!it.sp;if(!it.re&&!sp){L.graded++;if(ok)L.first++}if(!it.re){skRec(it,ok);profRec(profU(it),(it.own?'w':SKT[it.t])||(it.sp?'s':0),ok)}
+ if(!it.re&&!sp){const xk=refKey(it);if(xk&&/^[sgx]:/.test(xk)){if(!D.ex)D.ex={};D.ex[xk]=(D.ex[xk]||0)+1}}
  if(sp){L.spN++;if(ok)L.spOK++}
  if(ok&&!sp){const r=Math.max(weakOk(it.wk||refKey(it)),it.wk0?weakOk(it.wk0):0);if(r===1)L.fixed++;if(r===2)L.mast++}
  if(it.o){$$('#lb [data-act=sel]').forEach(b=>{const v=it.o[+b.dataset.i];if(v===it.a||(it.t==='fill'&&v.toLowerCase()===it.a.toLowerCase()))b.classList.add('good');else if(v===L.sel)b.classList.add('wrong')})}
@@ -2186,10 +2206,14 @@ cloudInit();
  const q=document.querySelector('[data-act=quit],[data-act=quitN]');if(q&&V.scr!=='learn'){q.click();return}if(V.scr!=='learn'){go('learn');return}
  if(A.minimizeApp)A.minimizeApp();else if(A.exitApp)A.exitApp()}catch(e){}});
  try{A.addListener('appStateChange',s=>{if(s&&s.isActive)remQ()})}catch(e){}})();
+/* story scenes: each level opens with a short scene. Its lines and rule questions join the unit pool as NEW material (field sc = level), so practice never has to reuse old sentences. */
+function scMerge(S){S.units.forEach(U=>{if(!U.sc||U.scm)return;U.scm=1;U.sc.forEach((c,l)=>{if(!c)return;(c.e||[]).forEach(e=>{if(!Array.isArray(e)||e[3]===0)return;const n=String(e[1]).split(/\s+/).length;if(n<5||n>16)return;U.s.push([e[1],e[2],[],l])});
+ (c.g||[]).forEach(g=>{U.g=U.g||[];U.g.push(g.slice(0,5).concat([l]))});(c.x||[]).forEach(x=>{U.x=U.x||[];U.x.push([x[0],x[1],x[2]||[],x[3]||'',l])})})})}
 let BK='';
 const SFILES=['s1.json','s2.json','s3.json','s4.json','s5.json'];
 Promise.all(SFILES.map((f,k)=>fetch(f).then(r=>{if(!r.ok)throw new Error('load');return r.json()}).catch(e=>{if(!k)throw e;return null}))).then(arr=>{S1=Object.assign({},arr[0],{units:[]});SEC=[];
  for(const b of arr){if(!b||!b.units)break;SEC.push({n:SEC.length+1,name:b.name,cefr:b.cefr,u0:S1.units.length,u1:S1.units.length+b.units.length});S1.units=S1.units.concat(b.units)}
+ scMerge(S1);
  {const nc=certCheck('').length,bs=D.bs||0;D.bs=Math.max(bs,streak());let ch=nc||D.bs!==bs;if(!D.bInit){badgeCheck();D.bInit=1;ch=true}if(ch&&(D.since||D.xp))save()}
  go(D.since?'learn':'welcome');remQ()})
  .catch(e=>{try{console.error('boot: '+(e&&e.stack||e))}catch(_){}app.innerHTML=`<div class="boot">${pito('sad',120,'')}<h3>Couldn’t load the lessons</h3><p class="mut">Coba muat ulang halamannya.</p></div>`});
