@@ -39,6 +39,13 @@ for (const dir of readdirSync('assets/notification')) {
   copyFileSync(`assets/notification/${dir}/ic_stat_la.png`, `${out}/ic_stat_la.png`);
 }
 
+// full-bleed legacy launcher icons (capacitor-assets adds a border to these)
+for (const dir of readdirSync('assets/launcher')) {
+  const out = `android/app/src/main/res/${dir}`;
+  mkdirSync(out, { recursive: true });
+  for (const f of ['ic_launcher.png', 'ic_launcher_round.png']) copyFileSync(`assets/launcher/${dir}/${f}`, `${out}/${f}`);
+}
+
 const run = parseInt(process.env.GITHUB_RUN_NUMBER || '1', 10);
 const gradlePath = 'android/app/build.gradle';
 let g = readFileSync(gradlePath, 'utf8');
