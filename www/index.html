@@ -940,6 +940,16 @@ button:focus-visible,.opt:focus-visible,.chip:focus-visible,.tile:focus-visible,
 .msgs.scene{padding-bottom:8px}
 .msgs.scene>*{animation:popIn .45s cubic-bezier(.3,.7,.4,1) backwards}
 .msgs.scene>*:nth-child(2){animation-delay:.1s}.msgs.scene>*:nth-child(3){animation-delay:.2s}.msgs.scene>*:nth-child(4){animation-delay:.3s}.msgs.scene>*:nth-child(5){animation-delay:.4s}.msgs.scene>*:nth-child(6){animation-delay:.5s}.msgs.scene>*:nth-child(7){animation-delay:.6s}.msgs.scene>*:nth-child(8){animation-delay:.7s}
+
+/* stage15: side characters in story scenes (no mascot art: a soft initial badge) */
+.pt.side .sav{flex:0 0 auto;width:40px;height:40px;margin:0 3px 4px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;color:#5b6f8a;background:linear-gradient(160deg,#eef2f8,#dde5f0);box-shadow:inset 0 0 0 1.5px rgba(91,111,138,.18)}
+.pt.side .who{color:#5b6f8a}
+
+/* stage16: word-by-word comparison after a wrong typed answer */
+.wdx{margin-top:8px;display:grid;gap:5px;font-size:15px;line-height:1.5;background:rgba(255,255,255,.55);border-radius:12px;padding:8px 10px}
+.wdx .wl{display:block;margin:0 0 1px!important;padding:0!important;background:none!important;font-size:11px;font-weight:800;letter-spacing:.02em;opacity:.7}
+.wdx s{color:var(--bad);text-decoration-thickness:2px;background:var(--bads);border-radius:4px;padding:0 2px}
+.wdx mark{color:#2f7a6c;background:light-dark(#dff3ee,#1f3a34);font-weight:800;border-radius:4px;padding:0 2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <div id="scn" aria-hidden="true"></div>
@@ -1501,6 +1511,15 @@ function mtyCard(rows){if(!rows.length)return '';const C={};rows.forEach(m=>{con
  return `<div class="sec">Mistake types</div><p class="mut sm" style="margin-top:-4px">Kesalahanmu dikelompokkan per jenis. Ketuk satu jenis untuk melihat dan memperbaikinya.</p><div class="mty">${T.map(([e,c])=>`<button class="mtc ${f===e?'on':''}" data-act="mf" data-c="${e}"><b>${ETN[e]}</b><span>${c.n} ${c.n===1?'mistake':'mistakes'}${c.o?` · ${c.o} open`:''}</span></button>`).join('')}</div>
  ${f?`<div class="mfx"><span class="sm">Showing <b>${ETN[f]}</b></span><span class="mfb">${fk.length?`<button class="btn xs" data-act="fixc">Fix these (${Math.min(10,fk.length)})</button>`:''}<button class="btn ghost xs" data-act="mf" data-c="${f}">Show all</button></span></div>`:''}`}
 /* after the same grammar topic goes wrong twice in two weeks, show the rule in one plain sentence */
+/* word-by-word comparison: wrong or extra words in your answer, and the words the right answer has instead */
+function wdiff(a,b){const T=x=>String(x).trim().split(/\s+/).filter(Boolean),K=w=>E.norm(w),A=T(a),B=T(b),n=A.length,m=B.length;if(!n||!m||n>40||m>40)return '';
+ const D2=Array.from({length:n+1},()=>new Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D2[i][j]=K(A[i])===K(B[j])?D2[i+1][j+1]+1:Math.max(D2[i+1][j],D2[i][j+1]);
+ const ka=new Array(n).fill(0),kb=new Array(m).fill(0);let i=0,j=0;while(i<n&&j<m){if(K(A[i])===K(B[j])){ka[i]=kb[j]=1;i++;j++}else if(D2[i+1][j]>=D2[i][j+1])i++;else j++}
+ const same=ka.filter(Boolean).length;if(same===n&&same===m)return '';if(same<Math.max(n,m)*.4)return '';
+ return `<div class="wdx"><div><span class="wl">Jawabanmu</span>${A.map((w,k)=>ka[k]?esc(w):`<s>${esc(w)}</s>`).join(' ')}</div><div><span class="wl">Yang benar</span>${B.map((w,k)=>kb[k]?esc(w):`<mark>${esc(w)}</mark>`).join(' ')}</div></div>`}
+/* mistakes this unit warns about, taken from its correction exercises (wrong part + one word around it) */
+const OWNP={};function ownPats(u){if(OWNP[u])return OWNP[u];const P=[];((S1.units[u]||{}).x||[]).forEach(x=>{const W=E.norm(x[0]).split(' '),R=E.norm(x[1]).split(' ');let i=0;while(i<W.length&&i<R.length&&W[i]===R[i])i++;let k=0;while(k<W.length-i&&k<R.length-i&&W[W.length-1-k]===R[R.length-1-k])k++;const end=W.length-k;if(i>=W.length&&end<=i)return;const p=W.slice(Math.max(0,i-1),Math.min(W.length,Math.max(end,i+1)+(end>i?1:0)));if(p.length>=2)P.push([p,x[3]||''])});return OWNP[u]=P}
+function ownErr(u,given){const H=E.norm(given).split(' ');for(const [p,fb] of ownPats(u)){for(let i=0;i+p.length<=H.length;i++){let hit=true;for(let j=0;j<p.length;j++)if(H[i+j]!==p[j]){hit=false;break}if(hit)return fb||'cek lagi rumusnya.'}}return null}
 function simpleTip(it){const u=gUnit(it);if(u==null)return '';const U=S1.units[u];if(!U||!U.tip||!U.tip.b)return '';const pre=['g:'+u+':','x:'+u+':'],since=Date.now()-14*864e5;
  const n=D.mist.filter(m=>m.k&&m.at>since&&pre.some(p=>m.k.indexOf(p)===0)).length;if(n<2)return '';
  let t=String(U.tip.b).split(/(?<=[.!?])\s+/)[0];if(t.length>190)t=t.slice(0,187).replace(/\s+\S*$/,'')+'…';
@@ -1733,7 +1752,7 @@ function evalSpeech(it,alts){alts=(alts||[]).filter(Boolean);const m=$('#mtxt'),
  if(it.t==='say'){const r=E.matchSay(it.s.en,alts);paintWords(r.hits);m.textContent='You said: “'+r.heard+'”';if(r.pass)return result(true,r.heard,it.s.en,null);if(L.tries>=3)return result(false,r.heard,it.s.en,null);h.textContent='Almost! Words in pink were missing or unclear. Listen again, then try once more.';return}
  m.textContent='You said: “'+alts[0]+'”';if(E.matchAns(it.a,alts))return result(true,alts[0],it.m,null);if(L.tries>=2)return result(false,alts[0],it.m,null);h.textContent='Hmm, try something like: “'+it.m+'”'}
 function check(){const it=L.it;let ok=false,given='',corr='',typo=null;
- if(it.t==='ans'){given=$('#ta').value;return result(E.matchAns(it.a,[given]),given,it.m,null)}
+ if(it.t==='ans'){given=$('#ta').value;if(it.own){const e=ownErr(it.ou,given);L.ownE=e;return result(E.matchAns(it.a,[given])&&!e,given,it.m,null)}return result(E.matchAns(it.a,[given]),given,it.m,null)}
  if(it.t==='pick'||it.t==='pickEn'||it.t==='listen'||it.t==='trans'||it.t==='mp'||it.t==='mps'||it.t==='endq'||it.t==='stress'||it.t==='gram'){given=L.sel;ok=L.sel===it.a;corr=it.ad||it.a}
  else if(it.t==='corr'){given=$('#ta').value;const g=E.gradeFix(given,it.acc,it.wrong);if(g.same){const c=$('#ch');if(c){c.textContent='You haven’t changed anything yet. Find the mistake first!';c.style.color='var(--bad)'}return}ok=g.ok;typo=g.typo;corr=it.m}
  else if(it.t==='fill'){given=L.sel;ok=!!L.sel&&L.sel.toLowerCase()===it.a.toLowerCase();corr=it.s.en}
@@ -1756,11 +1775,12 @@ function result(ok,given,corr,typo){const it=L.it;L.snap=ok?null:snapFor(it,give
    if(L.mode==='lesson'){loseHeart();if(D.hearts<=0)L.dead=true}}
   const lv=$('#lv');if(lv)lv.innerHTML=`${F(HP,22)} ${L.mode==='jump'?L.lives:D.hearts}`}
  $('#pg').style.width=Math.max(4,L.doneN/L.n0*100)+'%';
- const x=it.w||it.s,mean=it.fb&&it.t!=='endq'?it.fb:it.t==='ans'?(ok?'':'Hint: '+it.id):it.t==='pick'||it.t==='pickEn'||it.t==='listen'?`${x.en} = ${x.id}`:it.t==='trans'?'':x?x.id:'';
- const head=it.own?(ok?rnd(['Nice sentence!','Well written!','That works!']):'Good try! One way to say it:'):sp?(ok?rnd(['Great speaking!','You sound great!','Clear and confident!','Nicely said!']):'Keep practicing this one!'):ok?(typo?'Watch out for typos!':rnd(['Amazing!','Nice!','Great job!','Perfect!','You got it!','So good!'])):'Correct answer:';
+ const x=it.w||it.s,mean=it.own?(ok?'Struktur kalimatmu sudah sesuai rumus unit ini.':L.ownE?'Yang perlu dibenahi: '+L.ownE:'Kalimatmu belum memakai rumus unit ini. '+it.id):it.fb&&it.t!=='endq'?it.fb:it.t==='ans'?(ok?'':'Hint: '+it.id):it.t==='pick'||it.t==='pickEn'||it.t==='listen'?`${x.en} = ${x.id}`:it.t==='trans'?'':x?x.id:'';
+ const head=it.own?(ok?rnd(['Correct!','Nice sentence!','Well written!']):L.ownE?'Not quite. Contoh yang benar:':'Not quite yet. Contoh:'):sp?(ok?rnd(['Great speaking!','You sound great!','Clear and confident!','Nicely said!']):'Keep practicing this one!'):ok?(typo?'Watch out for typos!':rnd(['Amazing!','Nice!','Great job!','Perfect!','You got it!','So good!'])):'Correct answer:';
  const showC=!ok||typo||it.t==='ans';const cText=it.t==='ans'?(ok?'Example: ':'Try: ')+it.m:it.t==='pick'||it.t==='trans'||it.lab||it.t==='gram'||it.t==='corr'?corr:typo||corr;
+ const dxh=!ok&&!sp&&given&&corr&&['type','dict','tap','corr'].includes(it.t)?wdiff(given,corr):'';
  $('#lf').className='lfoot '+(ok?'ok':sp?'soft':'no');try{const sm=document.querySelector('.sidem .msc'),rc=ok?'rhop':sp?null:'rno';if(sm){sm.classList.remove('rhop','rno');void sm.offsetWidth;if(rc)sm.classList.add(rc)}}catch(e){}
- $('#lf').innerHTML=`<div class="fbx"><div class="fbi"><div class="fbmw">${MascotInteraction(sp&&!ok?'question':ok?'correct':'wrong',(innerWidth<700?116:136),'fbmsc',L.doneN)}</div><div class="fbt"><div class="fbh"><span>${head}</span>${ok&&L.combo>=3?`<span class="combo">${L.combo} in a row!</span>`:''}</div>${showC?`<div class="fbc"><span>${esc(cText)}</span>${it.t==='ans'?spb(it.m):x&&it.t!=='pick'&&it.t!=='trans'?spb(x.en):''}</div>`:''}${mean&&(showC?it.t!=='pick':true)?`<div class="fbm">${esc(mean)}</div>`:''}${(it.t==='gram'||it.t==='corr')&&gUnit(it)!=null&&!ok?(r=>`<div class="fbr">${r&&it.t==='gram'?fChips(r[0]):''}<button class="fbl" data-act="gsheet" data-u="${gUnit(it)}">${I(IC.target,14)} Pelajari rumus ${esc(gTopic(gUnit(it)))}</button></div>`)(bestRow(gUnit(it),it)):''}${!ok&&!sp?simpleTip(it):''}${L.snap?`<button class="fbok" data-act="myok">${I(IC.check,14)} Jawabanku benar</button>`:''}</div></div><button class="btn ${ok?'okb':sp?'':'nob'}" data-act="next">Continue</button></div>`;
+ $('#lf').innerHTML=`<div class="fbx"><div class="fbi"><div class="fbmw">${MascotInteraction(sp&&!ok?'question':ok?'correct':'wrong',(innerWidth<700?116:136),'fbmsc',L.doneN)}</div><div class="fbt"><div class="fbh"><span>${head}</span>${ok&&L.combo>=3?`<span class="combo">${L.combo} in a row!</span>`:''}</div>${showC?`<div class="fbc"><span>${esc(cText)}</span>${it.t==='ans'?spb(it.m):x&&it.t!=='pick'&&it.t!=='trans'?spb(x.en):''}</div>`:''}${mean&&(showC?it.t!=='pick':true)?`<div class="fbm">${esc(mean)}</div>`:''}${(it.t==='gram'||it.t==='corr')&&gUnit(it)!=null&&!ok?(r=>`<div class="fbr">${r&&it.t==='gram'?fChips(r[0]):''}<button class="fbl" data-act="gsheet" data-u="${gUnit(it)}">${I(IC.target,14)} Pelajari rumus ${esc(gTopic(gUnit(it)))}</button></div>`)(bestRow(gUnit(it),it)):''}${!ok&&!sp?simpleTip(it):''}${dxh}</div></div><button class="btn ${ok?'okb':sp?'':'nob'}" data-act="next">Continue</button></div>`;
  save()}
 function next(){if(L.dead)return go('nohearts');if(L.fail)return lfinish(false);L.i++;if(L.i>=L.q.length)return lfinish(true);show()}
 function lfinish(pass){let xp=0;
@@ -2051,6 +2071,7 @@ function stScr(){const u=SR.u;return `<div class="les"><div class="lbar"><button
  <div class="lfoot" id="sf"></div></div>`}
 function stFoot(h){$('#sf').innerHTML=h}
 function stBub(e){const [who,en,id]=e;const tr=`<div class="tr" hidden>${esc(id)}</div>`;
+ if(/^o:/.test(who)){const nm=who.slice(2);return `<div class="pt pop side"><div class="sav" aria-hidden="true">${esc(nm.replace(/^(Mrs|Ms|Mr) /,'').charAt(0))}</div><div class="m" data-act="tr"><div class="who">${esc(nm)}</div><span>${tw(en)}</span> ${spb(en)}${tr}</div></div>`}
  if(who==='nar')return `<div class="nar pop" data-act="tr">${tw(en)}${tr}</div>`;
  return `<div class="pt pop">${pal(who,'happy',46,'')}<div class="m" data-act="tr"><div class="who" style="color:${CCOL[who]}">${CNAME[who]}</div><span>${tw(en)}</span> ${spb(en).replace('data-act="say"','data-act="say" data-w="'+who+'"')}${tr}</div></div>`}
 function stNext(){const sl=$('#sl');if(!sl)return;

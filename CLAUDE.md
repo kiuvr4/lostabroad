@@ -175,3 +175,16 @@ Source: tools/stage6_patch.py (reads tools/base_stage6.html). Test: tests/stage6
 - Unit 1 of Section 1 keeps the scenes written by tools/scenes_u1.py (not in sc/s1.txt).
 - Measured (6 levels, all correct): units 15, 28, 39, 50 went from 32-34 distinct sentence/rule items per 57 questions (5-8 items shown 3+ times) to 54-55 distinct (none shown 3+ times).
 - tests/az_test.js expects 12 sentences per unit; run it on merged copies (see tests/ notes) and ignore the 'sents' count error.
+
+## Stage 15 (22 Dec 2026): Section 1 rewritten as one continuous story + rule audit
+- User feedback: scene dialogue did not connect, and questions felt different from the unit's formula ("rumus").
+- Section 1 scenes rewritten so the 6 scenes lead straight into each unit's end story (same people, places, timeline): Mochi takes a one-month English course in London, stays at Mrs Green's guesthouse, classmate Leo, teacher Ms Lee.
+- Side characters use speaker `o:Name` (e.g. `o:Mom`, `o:Mrs Green`): stBub renders a soft initial badge instead of mascot art.
+- Every scene G/X item carries a rule tag `R#` (row of tip.f); sc_build.py rejects tags outside the unit's formula. `RG|idx|...` / `RX|idx|...` replace original g/x items that tested things outside the formula (27 replaced in S1: indirect questions in U1, yet/already/just in U4, wish in U7, any in U9, whose in U10, etc.).
+- Sections 2-5 still have the first-draft scenes (stage 14b) and are next.
+
+## Stage 16 (23 Dec 2026): the app decides, not the learner
+- User: "it asks me whether my answer is right, but I'm still learning, I can't know". The "Jawabanku benar" (myok) button is no longer shown anywhere (myOk() is unreachable dead code now).
+- Wrong typed answers (type, dict, tap, corr) show a word-by-word comparison `wdiff()`: wrong/extra words struck in "Jawabanmu", missing/right words highlighted in "Yang benar" (hidden when under 40% of the words match).
+- Own sentences (`it.own`) are checked twice offline: the unit's answer templates (matchAns) AND `ownErr()`, which scans for the wrong phrases of the unit's correction exercises (`ownPats`, the differing span plus one word around it). Feedback says plainly "Struktur kalimatmu sudah sesuai rumus unit ini" or names what to fix. It catches the unit's known mistakes, not every possible error.
+- tests/stage6_t.py updated for this.
