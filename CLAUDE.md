@@ -188,3 +188,8 @@ Source: tools/stage6_patch.py (reads tools/base_stage6.html). Test: tests/stage6
 - Wrong typed answers (type, dict, tap, corr) show a word-by-word comparison `wdiff()`: wrong/extra words struck in "Jawabanmu", missing/right words highlighted in "Yang benar" (hidden when under 40% of the words match).
 - Own sentences (`it.own`) are checked twice offline: the unit's answer templates (matchAns) AND `ownErr()`, which scans for the wrong phrases of the unit's correction exercises (`ownPats`, the differing span plus one word around it). Feedback says plainly "Struktur kalimatmu sudah sesuai rumus unit ini" or names what to fix. It catches the unit's known mistakes, not every possible error.
 - tests/stage6_t.py updated for this.
+
+## Stage 15b — Sections 2–5 rewritten like Section 1
+- Every unit in S2–S5 now has 6 scenes that form one connected episode leading into that unit's end story (side characters use the `o:Name` speaker).
+- Questions outside the unit's formulas were replaced (S2: 38, S3: 41, S4: 77, S5: 67). All new questions are tagged to a formula (R#).
+- Source text lives in tools/sc/s2–s5.txt (not in this repo); only the www/s2–s5.json content changed. Engine/UI untouched.
